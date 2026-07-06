@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Premium Light Theme Colors */
+  --background: #f8f9fa;
+  --foreground: #0f172a;
+  
+  --card-bg: rgba(255, 255, 255, 0.65);
+  --card-border: rgba(255, 255, 255, 0.4);
+  
+  --accent-blue: #2563eb;
+  --accent-indigo: #4f46e5;
+  --accent-violet: #7c3aed;
+}
+
+.dark {
+  /* Premium Dark Theme Colors */
+  --background: #090d16;
+  --foreground: #f8fafc;
+  
+  --card-bg: rgba(15, 23, 42, 0.65);
+  --card-border: rgba(255, 255, 255, 0.05);
+  
+  --accent-blue: #60a5fa;
+  --accent-indigo: #818cf8;
+  --accent-violet: #a78bfa;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-inter), sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom Scrollbar Styles for Premium Feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.2);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.4);
+}
+
+/* Tabular numbers formatting for non-jittery ticking timer display */
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Glassmorphism details */
+.glass {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+}
+
+/* Pulsing and glowing animations */
+@keyframes soft-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(96, 165, 250, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(96, 165, 250, 0.4);
+  }
+}
+
+.glow-active {
+  animation: soft-glow 3s infinite ease-in-out;
+}
+
+/* Pulse color ring for exceeded timers */
+@keyframes ring-pulse-red {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px rgba(244, 63, 94, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(244, 63, 94, 0.7));
+  }
+}
+
+.pulse-red {
+  animation: ring-pulse-red 2s infinite ease-in-out;
+}
+
+/* Custom fonts for headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-inter), sans-serif;
+}
+
+/* Logo font */
+.logo-font {
+  font-family: var(--font-serif), serif;
+}
